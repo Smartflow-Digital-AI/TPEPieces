@@ -53,11 +53,11 @@ export default function OrdersPage() {
   }
 
   return (
-    <main className="shop-page">
-      <div className="wrap pb-24">
+    <main className="page">
+      <div className="shell pb-24">
         <div className="mx-auto max-w-xl py-10 sm:py-16">
           <p className="eyebrow">Track an order</p>
-          <h1 className="display mt-5 text-[clamp(2.2rem,5.5vw,3.6rem)] text-paper">
+          <h1 className="display mt-5 text-[clamp(2.2rem,5.5vw,3.6rem)] text-charcoal">
             Where is it?
           </h1>
           <p className="lede mt-6">
@@ -91,25 +91,25 @@ export default function OrdersPage() {
 
             {error && <p className="err">{error}</p>}
 
-            <button type="submit" className="btn w-full" data-variant="solid">
+            <button type="submit" className="btn w-full" data-variant="dark">
               Find my order
             </button>
           </form>
 
-          <div className="rule my-10 w-full" />
+          <div className="h-px bg-rule my-10 w-full" />
 
-          <p className="text-[0.84rem] leading-relaxed text-mute">
+          <p className="text-[0.84rem] leading-relaxed text-slate">
             Lost the number? Call{" "}
             <a
               href={`tel:${BRAND.phone.replace(/\s/g, "")}`}
-              className="text-soft hover:text-paper"
+              className="text-charcoal hover:text-charcoal"
             >
               {BRAND.phone}
             </a>{" "}
             or email{" "}
             <a
               href={`mailto:${BRAND.email}`}
-              className="text-soft hover:text-paper"
+              className="text-charcoal hover:text-charcoal"
             >
               {BRAND.email}
             </a>{" "}

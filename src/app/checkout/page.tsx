@@ -159,8 +159,8 @@ export default function CheckoutPage() {
 
   if (!ready || lines.length === 0) {
     return (
-      <main className="shop-page">
-        <div className="wrap pb-24">
+      <main className="page">
+        <div className="shell pb-24">
           <div className="h-64" aria-hidden />
         </div>
       </main>
@@ -168,27 +168,32 @@ export default function CheckoutPage() {
   }
 
   return (
-    <main className="shop-page">
-      <div className="wrap pb-24">
+    <main className="page">
+      <div className="shell pb-24">
         <header className="py-10 sm:py-12">
           <p className="eyebrow">Checkout</p>
-          <h1 className="display mt-5 text-[clamp(2.2rem,5.5vw,3.6rem)] text-paper">
+          <h1 className="display mt-5 text-[clamp(2.2rem,5.5vw,3.6rem)] text-charcoal">
             Almost yours.
           </h1>
 
           <div className="steps mt-8">
             {STEPS.map((s, i) => (
-              <span key={s.n} className="flex items-center gap-3">
+              <span key={s.n} className="flex items-center gap-2 sm:gap-3">
                 <button
+                  type="button"
                   className="step"
+                  aria-current={step === s.n ? "step" : undefined}
+                  aria-label={`Step ${s.n}: ${s.label}`}
                   data-state={
                     step === s.n ? "current" : step > s.n ? "done" : "todo"
                   }
                   onClick={() => step > s.n && setStep(s.n)}
                   disabled={step <= s.n}
                 >
-                  <span className="step-n">{step > s.n ? "✓" : s.n}</span>
-                  {s.label}
+                  <span className="step-n" aria-hidden>
+                    {step > s.n ? "✓" : s.n}
+                  </span>
+                  <span className="step-label">{s.label}</span>
                 </button>
                 {i < STEPS.length - 1 && <span className="step-sep" />}
               </span>
@@ -201,7 +206,7 @@ export default function CheckoutPage() {
             {/* ---- Step 1 — details ------------------------------- */}
             {step === 1 && (
               <div>
-                <h2 className="display text-[1.7rem] text-paper">
+                <h2 className="display text-[1.7rem] text-charcoal">
                   Who are we sending it to?
                 </h2>
 
@@ -253,14 +258,15 @@ export default function CheckoutPage() {
                   </label>
                 </div>
 
-                <p className="mt-6 text-[0.78rem] leading-relaxed text-mute">
+                <p className="mt-6 text-[0.78rem] leading-relaxed text-slate">
                   The courier needs a mobile number — insured deliveries
                   require a signature and they call ahead.
                 </p>
 
                 <button
-                  className="btn mt-9"
-                  data-variant="solid"
+                  type="button"
+                  className="btn mt-9 w-full sm:w-auto"
+                  data-variant="dark"
                   onClick={goToDelivery}
                 >
                   Continue to delivery
@@ -271,7 +277,7 @@ export default function CheckoutPage() {
             {/* ---- Step 2 — delivery ------------------------------ */}
             {step === 2 && (
               <div>
-                <h2 className="display text-[1.7rem] text-paper">
+                <h2 className="display text-[1.7rem] text-charcoal">
                   How should it reach you?
                 </h2>
 
@@ -283,32 +289,18 @@ export default function CheckoutPage() {
                     return (
                       <button
                         key={d.id}
+                        type="button"
                         onClick={() => setDelivery(d.id)}
-                        className="flex w-full items-start justify-between gap-5 border p-5 text-left transition-colors"
-                        style={{
-                          borderColor:
-                            delivery === d.id
-                              ? "var(--color-brass)"
-                              : "var(--color-line)",
-                        }}
+                        aria-pressed={delivery === d.id}
+                        className="choice justify-between"
                       >
-                        <span>
-                          <span
-                            className="block text-[0.95rem]"
-                            style={{
-                              color:
-                                delivery === d.id
-                                  ? "var(--color-brass)"
-                                  : "var(--color-paper)",
-                            }}
-                          >
-                            {d.label}
-                          </span>
-                          <span className="mt-1.5 block text-[0.8rem] leading-relaxed text-mute">
+                        <span className="min-w-0">
+                          <span className="choice-label">{d.label}</span>
+                          <span className="mt-1.5 block text-[0.8rem] leading-relaxed text-slate">
                             {d.detail}
                           </span>
                         </span>
-                        <span className="shrink-0 font-mono text-[0.84rem]">
+                        <span className="shrink-0 price text-[0.84rem]">
                           {d.cents === 0 || free
                             ? "Free"
                             : formatPrice(d.cents)}
@@ -418,13 +410,18 @@ export default function CheckoutPage() {
                   />
                 </label>
 
-                <div className="mt-9 flex flex-wrap gap-4">
-                  <button className="btn" onClick={() => setStep(1)}>
+                <div className="mt-9 flex flex-col-reverse gap-3 sm:flex-row sm:gap-4">
+                  <button
+                    type="button"
+                    className="btn w-full sm:w-auto"
+                    onClick={() => setStep(1)}
+                  >
                     Back
                   </button>
                   <button
-                    className="btn"
-                    data-variant="solid"
+                    type="button"
+                    className="btn w-full sm:w-auto"
+                    data-variant="dark"
                     onClick={goToPayment}
                   >
                     Continue to payment
@@ -436,7 +433,7 @@ export default function CheckoutPage() {
             {/* ---- Step 3 — payment and review -------------------- */}
             {step === 3 && (
               <div>
-                <h2 className="display text-[1.7rem] text-paper">
+                <h2 className="display text-[1.7rem] text-charcoal">
                   How would you like to pay?
                 </h2>
 
@@ -444,28 +441,14 @@ export default function CheckoutPage() {
                   {PAYMENT_METHODS.map((m) => (
                     <button
                       key={m.id}
+                      type="button"
                       onClick={() => setPayment(m.id)}
-                      className="flex w-full items-start gap-4 border p-5 text-left transition-colors"
-                      style={{
-                        borderColor:
-                          payment === m.id
-                            ? "var(--color-brass)"
-                            : "var(--color-line)",
-                      }}
+                      aria-pressed={payment === m.id}
+                      className="choice"
                     >
-                      <span>
-                        <span
-                          className="block text-[0.95rem]"
-                          style={{
-                            color:
-                              payment === m.id
-                                ? "var(--color-brass)"
-                                : "var(--color-paper)",
-                          }}
-                        >
-                          {m.label}
-                        </span>
-                        <span className="mt-1.5 block text-[0.8rem] leading-relaxed text-mute">
+                      <span className="min-w-0">
+                        <span className="choice-label">{m.label}</span>
+                        <span className="mt-1.5 block text-[0.8rem] leading-relaxed text-slate">
                           {m.detail}
                         </span>
                       </span>
@@ -473,9 +456,9 @@ export default function CheckoutPage() {
                   ))}
                 </div>
 
-                <div className="mt-10 border border-line p-6">
+                <div className="mt-10 border border-rule p-5 sm:p-6">
                   <div className="micro">Sending to</div>
-                  <p className="mt-3 text-[0.9rem] leading-relaxed text-soft">
+                  <p className="mt-3 text-[0.9rem] leading-relaxed text-charcoal">
                     {address.recipient}
                     <br />
                     {delivery === "collect" ? (
@@ -511,17 +494,19 @@ export default function CheckoutPage() {
 
                 {failure && <p className="err mt-6">{failure}</p>}
 
-                <div className="mt-9 flex flex-wrap gap-4">
+                <div className="mt-9 flex flex-col-reverse gap-3 sm:flex-row sm:gap-4">
                   <button
-                    className="btn"
+                    type="button"
+                    className="btn w-full sm:w-auto"
                     onClick={() => setStep(2)}
                     disabled={placing}
                   >
                     Back
                   </button>
                   <button
-                    className="btn flex-1"
-                    data-variant="solid"
+                    type="button"
+                    className="btn w-full sm:flex-1"
+                    data-variant="dark"
                     onClick={placeOrder}
                     disabled={placing}
                   >
@@ -531,7 +516,7 @@ export default function CheckoutPage() {
                   </button>
                 </div>
 
-                <p className="mt-5 text-[0.74rem] leading-relaxed text-mute/80">
+                <p className="mt-5 text-[0.74rem] leading-relaxed text-ash">
                   No payment gateway is connected in this build, so no money
                   moves and the order is marked paid immediately. Wiring
                   PayFast means redirecting here and marking the order paid
@@ -544,7 +529,7 @@ export default function CheckoutPage() {
 
           {/* ---- Summary ------------------------------------------ */}
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <div className="border border-line p-7">
+            <div className="border border-rule p-5 sm:p-7">
               <div className="micro">
                 {totals.itemCount}{" "}
                 {totals.itemCount === 1 ? "watch" : "watches"}
@@ -553,7 +538,7 @@ export default function CheckoutPage() {
               <ul className="mt-6 space-y-5">
                 {lines.map((l) => (
                   <li key={l.variantId} className="flex gap-4">
-                    <div className="relative h-20 w-16 shrink-0 overflow-hidden bg-ink">
+                    <div className="relative h-20 w-16 shrink-0 overflow-hidden bg-sand">
                       {l.product.primaryImage && (
                         <Image
                           src={l.product.primaryImage}
@@ -566,19 +551,19 @@ export default function CheckoutPage() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex justify-between gap-3">
-                        <span className="display text-[1rem] text-paper">
+                        <span className="display text-[1rem] text-charcoal">
                           {l.product.name}
                         </span>
-                        <span className="shrink-0 font-mono text-[0.78rem]">
+                        <span className="shrink-0 price text-[0.78rem]">
                           {formatPrice(l.lineTotalCents)}
                         </span>
                       </div>
                       {l.variantLabel && (
-                        <p className="mt-1 text-[0.72rem] text-mute">
+                        <p className="mt-1 text-[0.72rem] text-slate">
                           {l.variantLabel}
                         </p>
                       )}
-                      <p className="mt-1 text-[0.72rem] text-mute">
+                      <p className="mt-1 text-[0.72rem] text-slate">
                         Qty {l.quantity}
                       </p>
                     </div>
@@ -586,32 +571,32 @@ export default function CheckoutPage() {
                 ))}
               </ul>
 
-              <div className="rule my-6 w-full" />
+              <div className="h-px bg-rule my-6 w-full" />
 
               <dl className="space-y-2.5 text-[0.84rem]">
                 <div className="flex justify-between">
-                  <dt className="text-mute">Subtotal</dt>
-                  <dd className="font-mono">
+                  <dt className="text-slate">Subtotal</dt>
+                  <dd className="price">
                     {formatPrice(totals.subtotalCents)}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-mute">Delivery</dt>
-                  <dd className="font-mono">
+                  <dt className="text-slate">Delivery</dt>
+                  <dd className="price">
                     {shippingCents === 0
                       ? "Complimentary"
                       : formatPrice(shippingCents)}
                   </dd>
                 </div>
-                <div className="flex justify-between border-t border-line pt-3 text-[0.98rem]">
+                <div className="flex justify-between border-t border-rule pt-3 text-[0.98rem]">
                   <dt>Total</dt>
-                  <dd className="font-mono text-paper">
+                  <dd className="price text-charcoal">
                     {formatPrice(grandTotal)}
                   </dd>
                 </div>
               </dl>
 
-              <p className="mt-3 text-[0.72rem] text-mute/80">
+              <p className="mt-3 text-[0.72rem] text-ash">
                 Includes {formatPrice(vat)} VAT at 15%.
               </p>
 

@@ -38,11 +38,11 @@ export default function OrderPage({
 
   if (missing) {
     return (
-      <main className="shop-page">
-        <div className="wrap pb-24">
-          <div className="mx-auto max-w-lg border border-line px-8 py-20 text-center">
+      <main className="page">
+        <div className="shell pb-24">
+          <div className="mx-auto max-w-lg border border-rule px-8 py-20 text-center">
             <p className="eyebrow">Order {number}</p>
-            <h1 className="display mt-5 text-[2.2rem] text-paper">
+            <h1 className="display mt-5 text-[2.2rem] text-charcoal">
               We cannot show this one.
             </h1>
             <p className="lede mt-5">
@@ -61,8 +61,8 @@ export default function OrderPage({
 
   if (!order) {
     return (
-      <main className="shop-page">
-        <div className="wrap pb-24">
+      <main className="page">
+        <div className="shell pb-24">
           <div className="h-64" aria-hidden />
         </div>
       </main>
@@ -76,17 +76,17 @@ export default function OrderPage({
   });
 
   return (
-    <main className="shop-page">
-      <div className="wrap pb-24">
+    <main className="page">
+      <div className="shell pb-24">
         <header className="max-w-2xl py-12 sm:py-16">
           <p className="eyebrow">Order confirmed</p>
-          <h1 className="display mt-5 text-[clamp(2.4rem,6vw,4rem)] text-paper">
+          <h1 className="display mt-5 text-[clamp(2.4rem,6vw,4rem)] text-charcoal">
             Thank you.
           </h1>
           <p className="lede mt-6">
-            Your order is <strong className="text-paper">{order.orderNumber}</strong>.
+            Your order is <strong className="text-charcoal">{order.orderNumber}</strong>.
             A confirmation is on its way to{" "}
-            <span className="text-paper">{order.email}</span>.
+            <span className="text-charcoal">{order.email}</span>.
           </p>
         </header>
 
@@ -94,15 +94,15 @@ export default function OrderPage({
           <section>
             <h2 className="micro">What you ordered</h2>
 
-            <ul className="mt-6 border-t border-line">
+            <ul className="mt-6 border-t border-rule">
               {order.items.map((item) => (
                 <li
                   key={item.variantId}
-                  className="flex gap-5 border-b border-line py-6"
+                  className="flex gap-5 border-b border-rule py-6"
                 >
                   <Link
                     href={`/product/${item.productSlug}`}
-                    className="relative h-28 w-24 shrink-0 overflow-hidden bg-ink-2"
+                    className="relative h-28 w-24 shrink-0 overflow-hidden bg-sand"
                   >
                     {item.image && (
                       <Image
@@ -120,12 +120,12 @@ export default function OrderPage({
                       <div>
                         <Link
                           href={`/product/${item.productSlug}`}
-                          className="display text-[1.3rem] text-paper"
+                          className="display text-[1.3rem] text-charcoal"
                         >
                           {item.productName}
                         </Link>
                         {item.variantLabel && (
-                          <p className="mt-1.5 text-[0.78rem] text-mute">
+                          <p className="mt-1.5 text-[0.78rem] text-slate">
                             {item.variantLabel}
                           </p>
                         )}
@@ -133,7 +133,7 @@ export default function OrderPage({
                           {item.productReference} · Qty {item.quantity}
                         </p>
                       </div>
-                      <span className="shrink-0 font-mono text-[0.9rem]">
+                      <span className="shrink-0 price text-[0.9rem]">
                         {formatPrice(item.lineTotalCents)}
                       </span>
                     </div>
@@ -144,44 +144,44 @@ export default function OrderPage({
 
             <dl className="mt-8 ml-auto max-w-xs space-y-2.5 text-[0.86rem]">
               <div className="flex justify-between">
-                <dt className="text-mute">Subtotal</dt>
-                <dd className="font-mono">
+                <dt className="text-slate">Subtotal</dt>
+                <dd className="price">
                   {formatPrice(order.subtotalCents)}
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-mute">{order.deliveryLabel}</dt>
-                <dd className="font-mono">
+                <dt className="text-slate">{order.deliveryLabel}</dt>
+                <dd className="price">
                   {order.shippingCents === 0
                     ? "Complimentary"
                     : formatPrice(order.shippingCents)}
                 </dd>
               </div>
-              <div className="flex justify-between border-t border-line pt-3 text-[1rem]">
+              <div className="flex justify-between border-t border-rule pt-3 text-[1rem]">
                 <dt>Paid</dt>
-                <dd className="font-mono text-paper">
+                <dd className="price text-charcoal">
                   {formatPrice(order.totalCents)}
                 </dd>
               </div>
             </dl>
-            <p className="mt-2 text-right text-[0.72rem] text-mute/80">
+            <p className="mt-2 text-right text-[0.72rem] text-ash">
               Includes {formatPrice(order.vatCents)} VAT · {order.paymentLabel}
             </p>
           </section>
 
           <aside className="space-y-8">
-            <div className="border border-line p-7">
+            <div className="border border-rule p-5 sm:p-7">
               <div className="micro">Order details</div>
               <dl className="mt-5 space-y-4 text-[0.86rem]">
                 <div>
                   <dt className="micro">Number</dt>
-                  <dd className="mt-1.5 font-mono text-paper">
+                  <dd className="mt-1.5 price text-charcoal">
                     {order.orderNumber}
                   </dd>
                 </div>
                 <div>
                   <dt className="micro">Placed</dt>
-                  <dd className="mt-1.5 text-soft">{placed}</dd>
+                  <dd className="mt-1.5 text-charcoal">{placed}</dd>
                 </div>
                 <div>
                   <dt className="micro">
@@ -189,7 +189,7 @@ export default function OrderPage({
                       ? "Collection"
                       : "Delivering to"}
                   </dt>
-                  <dd className="mt-1.5 leading-relaxed text-soft">
+                  <dd className="mt-1.5 leading-relaxed text-charcoal">
                     {order.deliveryMethod === "collect" ? (
                       <>
                         {BRAND.address.suburb}
@@ -227,8 +227,8 @@ export default function OrderPage({
             </div>
 
             <div>
-              <div className="micro text-brass">What happens next</div>
-              <ol className="mt-4 space-y-3 text-[0.84rem] leading-relaxed text-mute">
+              <div className="micro text-gold-dim">What happens next</div>
+              <ol className="mt-4 space-y-3 text-[0.84rem] leading-relaxed text-slate">
                 <li>
                   1. We check the watch over and pressure test it before it
                   leaves the bench.
@@ -244,19 +244,19 @@ export default function OrderPage({
               </ol>
             </div>
 
-            <div className="border-t border-line pt-7">
-              <p className="text-[0.84rem] leading-relaxed text-mute">
+            <div className="border-t border-rule pt-7">
+              <p className="text-[0.84rem] leading-relaxed text-slate">
                 Anything at all, quote {order.orderNumber} and call{" "}
                 <a
                   href={`tel:${BRAND.phone.replace(/\s/g, "")}`}
-                  className="text-soft hover:text-paper"
+                  className="text-charcoal hover:text-charcoal"
                 >
                   {BRAND.phone}
                 </a>{" "}
                 or email{" "}
                 <a
                   href={`mailto:${BRAND.email}`}
-                  className="text-soft hover:text-paper"
+                  className="text-charcoal hover:text-charcoal"
                 >
                   {BRAND.email}
                 </a>

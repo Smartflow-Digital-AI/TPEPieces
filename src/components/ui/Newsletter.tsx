@@ -40,7 +40,7 @@ export function Newsletter() {
       <label htmlFor="newsletter-email" className="micro">
         Newsletter
       </label>
-      <p className="mt-3 text-[0.8rem] leading-relaxed text-mute">
+      <p className="mt-3 text-[0.8rem] leading-relaxed text-smoke">
         New references and workshop notes. No more than once a month.
       </p>
       <div className="mt-4 flex max-w-sm">
@@ -51,7 +51,7 @@ export function Newsletter() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.co.za"
-          className="min-w-0 flex-1 border border-line bg-transparent px-4 py-3 text-[0.86rem] text-paper placeholder:text-mute/60 focus:border-line-2 focus:outline-none"
+          className="min-w-0 flex-1 rounded-none border border-rule-dark bg-transparent px-4 py-3 text-base text-chalk placeholder:text-dim focus:border-gold focus:outline-none sm:text-[0.86rem]"
         />
         <button
           type="submit"
@@ -62,7 +62,7 @@ export function Newsletter() {
         </button>
       </div>
       {state === "error" && (
-        <p className="mt-3 text-[0.78rem] text-brass">{message}</p>
+        <p className="mt-3 text-[0.78rem] text-gold">{message}</p>
       )}
     </form>
   );

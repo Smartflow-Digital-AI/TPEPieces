@@ -1,3 +1,4 @@
+import { SHIPPING_FLAT_CENTS } from "./brand";
 import { PRODUCTS } from "./dummy";
 import { shippingFor, vatPortion } from "./format";
 import type { CartLine } from "./types";
@@ -35,7 +36,9 @@ export const DELIVERY_OPTIONS = [
     id: "standard",
     label: "Standard courier",
     detail: "2–4 working days, insured, signature required",
-    cents: 15_000,
+    // The same flat rate the cart quotes — one number, so the bag and the
+    // checkout can never disagree about what delivery costs.
+    cents: SHIPPING_FLAT_CENTS,
   },
   {
     id: "express",

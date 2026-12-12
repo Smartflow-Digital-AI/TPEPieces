@@ -41,11 +41,11 @@ export default async function AdminPage() {
   ];
 
   return (
-    <main className="shop-page">
-      <div className="wrap pb-24">
+    <main className="page">
+      <div className="shell pb-24">
         <header className="py-10 sm:py-14">
           <p className="eyebrow">Internal</p>
-          <h1 className="display mt-5 text-[clamp(2.2rem,5.5vw,3.6rem)] text-paper">
+          <h1 className="display mt-5 text-[clamp(2.2rem,5.5vw,3.6rem)] text-charcoal">
             Stock overview
           </h1>
           <p className="lede mt-6 max-w-xl">
@@ -54,11 +54,11 @@ export default async function AdminPage() {
           </p>
         </header>
 
-        <div className="grid gap-5 border-y border-line py-7 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 border-y border-rule py-7 sm:grid-cols-2 lg:grid-cols-4">
           {tiles.map((t) => (
             <div key={t.label}>
               <div className="micro">{t.label}</div>
-              <div className="display mt-2 text-[2rem] text-paper">
+              <div className="display mt-2 text-[2rem] text-charcoal">
                 {t.value}
               </div>
             </div>
@@ -67,7 +67,7 @@ export default async function AdminPage() {
 
         {(lowStock.length > 0 || soldOut.length > 0) && (
           <section className="mt-12">
-            <h2 className="micro text-brass">Needs attention</h2>
+            <h2 className="micro text-gold-dim">Needs attention</h2>
             <ul className="mt-5 space-y-2.5">
               {soldOut.map((p) => (
                 <li key={p.id} className="text-[0.88rem]">
@@ -76,7 +76,7 @@ export default async function AdminPage() {
                   </span>
                   <Link
                     href={`/product/${p.slug}`}
-                    className="ml-3 text-soft hover:text-paper"
+                    className="ml-3 text-charcoal hover:text-charcoal"
                   >
                     {p.name}
                   </Link>
@@ -90,7 +90,7 @@ export default async function AdminPage() {
                   </span>
                   <Link
                     href={`/product/${p.slug}`}
-                    className="ml-3 text-soft hover:text-paper"
+                    className="ml-3 text-charcoal hover:text-charcoal"
                   >
                     {p.name}
                   </Link>
@@ -107,7 +107,7 @@ export default async function AdminPage() {
           <div className="mt-5 overflow-x-auto">
             <table className="w-full min-w-[46rem] border-collapse text-[0.86rem]">
               <thead>
-                <tr className="border-y border-line">
+                <tr className="border-y border-rule">
                   {[
                     "",
                     "Product",
@@ -128,9 +128,9 @@ export default async function AdminPage() {
               </thead>
               <tbody>
                 {products.map((p) => (
-                  <tr key={p.id} className="border-b border-line">
+                  <tr key={p.id} className="border-b border-rule">
                     <td className="py-3 pr-4">
-                      <div className="relative h-10 w-9 overflow-hidden bg-ink-2">
+                      <div className="relative h-10 w-9 overflow-hidden bg-sand">
                         {p.primaryImage && (
                           <Image
                             src={p.primaryImage}
@@ -145,33 +145,33 @@ export default async function AdminPage() {
                     <td className="py-3 pr-4">
                       <Link
                         href={`/product/${p.slug}`}
-                        className="text-paper hover:text-brass"
+                        className="text-charcoal hover:text-gold-dim"
                       >
                         {p.name}
                       </Link>
                     </td>
-                    <td className="py-3 pr-4 font-mono text-[0.76rem] text-mute">
+                    <td className="py-3 pr-4 price text-[0.76rem] text-slate">
                       {p.reference}
                     </td>
-                    <td className="py-3 pr-4 text-mute">{p.categoryName}</td>
-                    <td className="py-3 pr-4 font-mono">
+                    <td className="py-3 pr-4 text-slate">{p.categoryName}</td>
+                    <td className="py-3 pr-4 price">
                       {formatPrice(p.priceCents)}
                     </td>
-                    <td className="py-3 pr-4 font-mono">
+                    <td className="py-3 pr-4 price">
                       <span
                         style={{
                           color:
                             p.totalStock === 0
-                              ? "var(--color-mute)"
+                              ? "var(--color-slate)"
                               : p.totalStock <= 3
-                                ? "var(--color-brass)"
+                                ? "var(--color-gold-dim)"
                                 : undefined,
                         }}
                       >
                         {p.totalStock}
                       </span>
                     </td>
-                    <td className="py-3 pr-4 font-mono text-mute">
+                    <td className="py-3 pr-4 price text-slate">
                       {formatPriceShort(p.totalStock * p.priceCents)}
                     </td>
                   </tr>
@@ -181,7 +181,7 @@ export default async function AdminPage() {
           </div>
         </section>
 
-        <p className="mt-10 max-w-2xl text-[0.76rem] leading-relaxed text-mute/80">
+        <p className="mt-10 max-w-2xl text-[0.76rem] leading-relaxed text-ash">
           Orders are not listed here. They contain customer names, addresses
           and phone numbers, and this page has no authentication — adding
           them would publish them. Order management belongs behind a login,

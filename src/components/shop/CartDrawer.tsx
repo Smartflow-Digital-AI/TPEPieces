@@ -48,7 +48,7 @@ export function CartDrawer() {
         aria-modal="true"
         aria-label="Shopping bag"
       >
-        <header className="flex items-center justify-between border-b border-line px-6 py-5">
+        <header className="flex items-center justify-between border-b border-rule px-6 py-5">
           <div className="micro">
             Bag {totals.itemCount > 0 && `· ${totals.itemCount}`}
           </div>
@@ -68,7 +68,7 @@ export function CartDrawer() {
           <>
             <div className="flex-1 overflow-y-auto px-6 py-5">
               {gap !== null && (
-                <p className="mb-5 border border-line px-4 py-3 text-[0.78rem] leading-relaxed text-mute">
+                <p className="mb-5 border border-rule px-4 py-3 text-[0.78rem] leading-relaxed text-slate">
                   {formatPrice(gap)} more for complimentary delivery.
                 </p>
               )}
@@ -79,7 +79,7 @@ export function CartDrawer() {
                     <Link
                       href={`/product/${line.product.slug}`}
                       onClick={close}
-                      className="relative h-24 w-20 shrink-0 overflow-hidden bg-ink"
+                      className="relative h-24 w-20 shrink-0 overflow-hidden bg-sand"
                     >
                       {line.product.primaryImage && (
                         <Image
@@ -97,17 +97,17 @@ export function CartDrawer() {
                         <Link
                           href={`/product/${line.product.slug}`}
                           onClick={close}
-                          className="display text-[1.05rem] leading-tight text-paper"
+                          className="display text-[1.05rem] leading-tight text-charcoal"
                         >
                           {line.product.name}
                         </Link>
-                        <span className="shrink-0 font-mono text-[0.8rem]">
+                        <span className="shrink-0 price text-[0.8rem]">
                           {formatPrice(line.lineTotalCents)}
                         </span>
                       </div>
 
                       {line.variantLabel && (
-                        <p className="mt-1 text-[0.74rem] text-mute">
+                        <p className="mt-1 text-[0.74rem] text-slate">
                           {line.variantLabel}
                         </p>
                       )}
@@ -136,7 +136,7 @@ export function CartDrawer() {
 
                         <button
                           onClick={() => remove(line.variantId)}
-                          className="micro transition-colors hover:text-paper"
+                          className="micro transition-colors hover:text-charcoal"
                         >
                           Remove
                         </button>
@@ -147,31 +147,31 @@ export function CartDrawer() {
               </ul>
             </div>
 
-            <footer className="border-t border-line px-6 py-5">
+            <footer className="border-t border-rule px-6 py-5">
               <dl className="space-y-2 text-[0.82rem]">
                 <div className="flex justify-between">
-                  <dt className="text-mute">Subtotal</dt>
-                  <dd className="font-mono">
+                  <dt className="text-slate">Subtotal</dt>
+                  <dd className="price">
                     {formatPrice(totals.subtotalCents)}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-mute">Delivery</dt>
-                  <dd className="font-mono">
+                  <dt className="text-slate">Delivery</dt>
+                  <dd className="price">
                     {totals.shippingCents === 0
                       ? "Complimentary"
                       : formatPrice(totals.shippingCents)}
                   </dd>
                 </div>
-                <div className="flex justify-between border-t border-line pt-3">
+                <div className="flex justify-between border-t border-rule pt-3">
                   <dt>Total</dt>
-                  <dd className="font-mono text-paper">
+                  <dd className="price text-charcoal">
                     {formatPrice(totals.totalCents)}
                   </dd>
                 </div>
               </dl>
 
-              <p className="mt-2 text-[0.7rem] text-mute/80">
+              <p className="mt-2 text-[0.7rem] text-ash">
                 Includes {formatPrice(totals.vatCents)} VAT. Free delivery over{" "}
                 {freeShippingThreshold()}.
               </p>
@@ -180,7 +180,7 @@ export function CartDrawer() {
                 href="/cart"
                 onClick={close}
                 className="btn mt-5 w-full"
-                data-variant="solid"
+                data-variant="dark"
               >
                 Review bag
               </Link>

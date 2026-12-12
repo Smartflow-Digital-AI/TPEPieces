@@ -69,7 +69,7 @@ export function Filters({
     Object.values(state.facets).some(Boolean) || state.inStockOnly;
 
   return (
-    <div className="mb-10 border-y border-line py-5">
+    <div className="mb-10 border-y border-rule py-5">
       <div className="flex flex-col gap-5">
         {enumFacets.map((facet) => (
           <div
@@ -131,10 +131,10 @@ export function Filters({
                 href={buildHref(basePath, state, {
                   sort: s.value === "featured" ? undefined : s.value,
                 })}
-                className="micro transition-colors hover:text-paper"
+                className="micro transition-colors hover:text-charcoal"
                 style={{
                   color:
-                    state.sort === s.value ? "var(--color-brass)" : undefined,
+                    state.sort === s.value ? "var(--color-gold-dim)" : undefined,
                 }}
               >
                 {s.label}

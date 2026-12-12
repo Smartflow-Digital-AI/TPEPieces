@@ -83,9 +83,9 @@ export function ContactForm() {
 
   if (state === "done") {
     return (
-      <div className="border border-line p-10">
-        <div className="micro text-brass">Message sent</div>
-        <h2 className="display mt-5 text-[2rem] text-paper">
+      <div className="border border-rule p-10">
+        <div className="micro text-gold-dim">Message sent</div>
+        <h2 className="display mt-5 text-[2rem] text-charcoal">
           Thank you — we have it.
         </h2>
         <p className="lede mt-5">
@@ -186,16 +186,16 @@ export function ContactForm() {
         type="submit"
         disabled={state === "busy"}
         className="btn mt-8"
-        data-variant="solid"
+        data-variant="dark"
       >
         {state === "busy" ? "Sending…" : "Send message"}
       </button>
 
-      <p className="mt-5 text-[0.74rem] leading-relaxed text-mute/80">
+      <p className="mt-5 text-[0.74rem] leading-relaxed text-ash">
         Enquiries are not connected to a mailbox in this build — the form
         validates and calls the data layer, and{" "}
-        <code className="text-soft">submitEnquiry()</code> writes to the
-        Supabase <code className="text-soft">enquiries</code> table once the
+        <code className="text-charcoal">submitEnquiry()</code> writes to the
+        Supabase <code className="text-charcoal">enquiries</code> table once the
         backend is switched on.
       </p>
     </form>

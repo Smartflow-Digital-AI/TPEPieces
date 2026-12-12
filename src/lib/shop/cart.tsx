@@ -75,6 +75,11 @@ function writeStored(lines: CartLine[]) {
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [raw, setRaw] = useState<CartLine[]>([]);
   const [lines, setLines] = useState<ResolvedCartLine[]>([]);
+  // `hydrated`: localStorage has been read. `ready`: the stored lines have
+  // also been resolved against the catalogue at least once. Consumers get
+  // `ready`, otherwise a page loaded directly (checkout, after a refresh)
+  // sees "ready with an empty bag" for a moment and redirects away.
+  const [hydrated, setHydrated] = useState(false);
   const [ready, setReady] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -82,24 +87,28 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   // during SSR too and mismatch the server HTML.
   useEffect(() => {
     setRaw(readStored());
-    setReady(true);
+    setHydrated(true);
   }, []);
 
   // Re-resolve whenever the stored lines change.
   useEffect(() => {
-    if (!ready) return;
+    if (!hydrated) return;
     let cancelled = false;
-    resolveCart(raw).then((resolved) => {
-      if (!cancelled) setLines(resolved);
-    });
+    resolveCart(raw)
+      .then((resolved) => {
+        if (!cancelled) setLines(resolved);
+      })
+      .finally(() => {
+        if (!cancelled) setReady(true);
+      });
     return () => {
       cancelled = true;
     };
-  }, [raw, ready]);
+  }, [raw, hydrated]);
 
   useEffect(() => {
-    if (ready) writeStored(raw);
-  }, [raw, ready]);
+    if (hydrated) writeStored(raw);
+  }, [raw, hydrated]);
 
   // Another tab changed the cart.
   useEffect(() => {

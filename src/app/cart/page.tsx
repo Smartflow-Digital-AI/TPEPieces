@@ -24,11 +24,11 @@ export default function CartPage() {
   const gap = amountToFreeShipping(totals.subtotalCents);
 
   return (
-    <main className="shop-page">
-      <div className="wrap pb-24">
+    <main className="page">
+      <div className="shell pb-24">
         <header className="py-10 sm:py-14">
           <p className="eyebrow">Your bag</p>
-          <h1 className="display mt-5 text-[clamp(2.4rem,6vw,4rem)] text-paper">
+          <h1 className="display mt-5 text-[clamp(2.4rem,6vw,4rem)] text-charcoal">
             {!ready
               ? " "
               : totals.itemCount === 0
@@ -40,14 +40,14 @@ export default function CartPage() {
         {!ready ? (
           <div className="h-48" aria-hidden />
         ) : lines.length === 0 ? (
-          <div className="border border-line px-8 py-24 text-center">
+          <div className="border border-rule px-6 py-16 text-center sm:px-8 sm:py-24">
             <p className="lede">
               When you add a watch it will wait for you here.
             </p>
             <Link
               href="/shop"
               className="btn mt-8"
-              data-variant="solid"
+              data-variant="dark"
             >
               Browse the collection
             </Link>
@@ -55,15 +55,15 @@ export default function CartPage() {
         ) : (
           <div className="grid gap-14 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
             <section>
-              <ul className="border-t border-line">
+              <ul className="border-t border-rule">
                 {lines.map((line) => (
                   <li
                     key={line.variantId}
-                    className="flex gap-5 border-b border-line py-7 sm:gap-7"
+                    className="flex gap-5 border-b border-rule py-7 sm:gap-7"
                   >
                     <Link
                       href={`/product/${line.product.slug}`}
-                      className="relative h-32 w-28 shrink-0 overflow-hidden bg-ink-2 sm:h-40 sm:w-36"
+                      className="relative h-32 w-28 shrink-0 overflow-hidden bg-sand sm:h-40 sm:w-36"
                     >
                       {line.product.primaryImage && (
                         <Image
@@ -81,12 +81,12 @@ export default function CartPage() {
                         <div className="min-w-0">
                           <Link
                             href={`/product/${line.product.slug}`}
-                            className="display text-[1.4rem] leading-tight text-paper"
+                            className="display text-[1.4rem] leading-tight text-charcoal"
                           >
                             {line.product.name}
                           </Link>
                           {line.variantLabel && (
-                            <p className="mt-1.5 text-[0.78rem] text-mute">
+                            <p className="mt-1.5 text-[0.78rem] text-slate">
                               {line.variantLabel}
                             </p>
                           )}
@@ -96,11 +96,11 @@ export default function CartPage() {
                         </div>
 
                         <div className="shrink-0 text-right">
-                          <div className="font-mono text-[0.92rem] text-paper">
+                          <div className="price text-[0.92rem] text-charcoal">
                             {formatPrice(line.lineTotalCents)}
                           </div>
                           {line.quantity > 1 && (
-                            <div className="mt-1 font-mono text-[0.72rem] text-mute">
+                            <div className="mt-1 price text-[0.72rem] text-slate">
                               {formatPrice(line.unitPriceCents)} each
                             </div>
                           )}
@@ -130,7 +130,7 @@ export default function CartPage() {
                         </div>
                         <button
                           onClick={() => remove(line.variantId)}
-                          className="micro transition-colors hover:text-paper"
+                          className="micro transition-colors hover:text-charcoal"
                         >
                           Remove
                         </button>
@@ -144,46 +144,46 @@ export default function CartPage() {
                 <Link href="/shop" className="link-quiet">
                   Continue browsing
                 </Link>
-                <button onClick={clear} className="micro hover:text-paper">
+                <button onClick={clear} className="micro hover:text-charcoal">
                   Empty bag
                 </button>
               </div>
             </section>
 
             <aside className="lg:sticky lg:top-28 lg:self-start">
-              <div className="border border-line p-7">
+              <div className="border border-rule p-5 sm:p-7">
                 <div className="micro">Summary</div>
 
                 {gap !== null && (
-                  <p className="mt-5 border-l border-brass-dim pl-4 text-[0.78rem] leading-relaxed text-mute">
+                  <p className="mt-5 border-l border-gold pl-4 text-[0.78rem] leading-relaxed text-slate">
                     Spend {formatPrice(gap)} more for complimentary delivery.
                   </p>
                 )}
 
                 <dl className="mt-6 space-y-3 text-[0.86rem]">
                   <div className="flex justify-between">
-                    <dt className="text-mute">Subtotal</dt>
-                    <dd className="font-mono">
+                    <dt className="text-slate">Subtotal</dt>
+                    <dd className="price">
                       {formatPrice(totals.subtotalCents)}
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-mute">Delivery</dt>
-                    <dd className="font-mono">
+                    <dt className="text-slate">Delivery</dt>
+                    <dd className="price">
                       {totals.shippingCents === 0
                         ? "Complimentary"
                         : formatPrice(totals.shippingCents)}
                     </dd>
                   </div>
-                  <div className="flex justify-between border-t border-line pt-4 text-[1rem]">
+                  <div className="flex justify-between border-t border-rule pt-4 text-[1rem]">
                     <dt>Total</dt>
-                    <dd className="font-mono text-paper">
+                    <dd className="price text-charcoal">
                       {formatPrice(totals.totalCents)}
                     </dd>
                   </div>
                 </dl>
 
-                <p className="mt-3 text-[0.72rem] leading-relaxed text-mute/80">
+                <p className="mt-3 text-[0.72rem] leading-relaxed text-ash">
                   Includes {formatPrice(totals.vatCents)} VAT at 15%. Free
                   delivery over {freeShippingThreshold()}.
                 </p>
@@ -191,20 +191,20 @@ export default function CartPage() {
                 <Link
                   href="/checkout"
                   className="btn mt-7 w-full"
-                  data-variant="solid"
+                  data-variant="dark"
                 >
                   Checkout
                 </Link>
 
-                <p className="mt-4 text-[0.72rem] leading-relaxed text-mute/80">
+                <p className="mt-4 text-[0.72rem] leading-relaxed text-ash">
                   No payment gateway is connected in this build, so no money
                   moves. The order is priced server-side and the Supabase
                   path runs through{" "}
-                  <code className="text-soft">create_order()</code>.
+                  <code className="text-charcoal">create_order()</code>.
                 </p>
               </div>
 
-              <ul className="mt-7 space-y-2.5 text-[0.78rem] leading-relaxed text-mute">
+              <ul className="mt-7 space-y-2.5 text-[0.78rem] leading-relaxed text-slate">
                 <li>{SHIPPING_COPY.lead}</li>
                 <li>{SHIPPING_COPY.returns}</li>
                 <li>{SHIPPING_COPY.warranty}</li>

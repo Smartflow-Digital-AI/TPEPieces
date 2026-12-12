@@ -22,7 +22,7 @@ export function ProductGallery({
 
   if (images.length === 0) {
     return (
-      <div className="grid aspect-square place-items-center bg-ink-2">
+      <div className="grid aspect-square place-items-center bg-sand">
         <span className="micro">No photography yet</span>
       </div>
     );
